@@ -1,1 +1,110 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071c19">
+<title>آيات | Ayat Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071c19;
+ color:#fff;
+}
+header{
+ padding:25px 20px;
+ background:#0d2923;
+ border-bottom:1px solid #b99a55;
+}
+.logo{color:#e4c77d;font-size:27px;font-weight:bold}
+.sub{color:#b7c9bf;margin-top:8px}
+main{padding:22px;max-width:600px;margin:auto}
+h2{color:#e4c77d}
+.card{
+ background:#10352b;
+ padding:20px;
+ border:1px solid #426454;
+ border-radius:16px;
+ margin:16px 0;
+}
+button{
+ width:100%;padding:15px;
+ border:0;border-radius:12px;
+ background:#d4b66b;color:#10251e;
+ font-size:17px;font-weight:bold;
+ margin-top:12px;
+}
+select,input{
+ width:100%;padding:13px;
+ border-radius:10px;
+ border:1px solid #6b8979;
+ background:#09251f;color:white;
+ margin-top:10px;
+}
+label{display:block;margin-top:17px}
+footer{text-align:center;color:#a9b9af;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">۞ آيات | Ayat Studio</div>
+ <div class="sub">اصنع فيديوهات القرآن الكريم بكل جمال</div>
+</header>
+<main>
+ <h2>مرحباً بك في آيات</h2>
+ <p>حوّل التلاوات القرآنية إلى فيديوهات مميزة.</p>
+
+ <section class="card">
+  <h3>🎧 ملف التلاوة</h3>
+  <label>اختر ملفاً صوتياً</label>
+  <input type="file" id="audio" accept="audio/*">
+ </section>
+
+ <section class="card">
+  <h3>🎨 تصميم الفيديو</h3>
+  <label>لغة التطبيق</label>
+  <select id="language" onchange="changeLang()">
+   <option value="ar">العربية</option>
+   <option value="en">English</option>
+  </select>
+  <label>خلفية الفيديو</label>
+  <select id="background">
+   <option>المسجد</option>
+   <option>الطبيعة</option>
+   <option>خلفية خضراء</option>
+  </select>
+  <label>عنوان الفيديو</label>
+  <input id="videoTitle" placeholder="اكتب عنوان الفيديو">
+  <button onclick="preview()">معاينة المشروع</button>
+  <p id="status">جاهز لإنشاء فيديوك القرآني</p>
+ </section>
+
+ <section class="card">
+  <h3>📖 مزامنة الآيات</h3>
+  <p>ستتوفر أدوات إضافة الآيات ومزامنتها في المرحلة القادمة.</p>
+ </section>
+</main>
+<footer>Ayat Studio © 2026</footer>
+<script>
+function preview(){
+ const file=document.getElementById('audio').files[0];
+ const title=document.getElementById('videoTitle').value;
+ document.getElementById('status').textContent=
+ file ? 'تم اختيار التلاوة: '+file.name+
+ (title?' — '+title:'') :
+ 'يرجى اختيار ملف صوتي أولاً';
+}
+function changeLang(){
+ const en=document.getElementById('language').value==='en';
+ document.documentElement.lang=en?'en':'ar';
+ document.documentElement.dir=en?'ltr':'rtl';
+ document.querySelector('.sub').textContent=en?
+ 'Create beautiful Quran videos':'اصنع فيديوهات القرآن الكريم بكل جمال';
+}
+</script>
+</body>
+</html>
+
